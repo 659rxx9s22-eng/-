@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المروج - زينب</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <style>
+        :root { --primary-blue: #1e40af; --bg-light: #f8fafc; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-light); margin: 0; padding: 20px; text-align: center; direction: rtl; }
+        .container { max-width: 450px; margin: auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card { background: #0f172a; color: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-box { background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 15px; }
+        .btn-withdraw { background: #1e40af; color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 10px; font-weight: bold; transition: 0.3s; }
+        .btn-withdraw:disabled { background: #94a3b8; cursor: not-allowed; }
+        .error-msg { color: #ef4444; font-size: 13px; margin-top: 10px; display: none; font-weight: bold; }
+        input, select { width: 95%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>لوحة المروج</h2>
+    
+    <div class="card">
+        <p>مرحباً بكِ، <strong>Zainab</strong></p>
+        <small>رابطك الخاص:</small><br>
+        <code id="userLink"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المروج - زينب</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <style>
+        :root { --primary-blue: #1e40af; --bg-light: #f8fafc; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-light); margin: 0; padding: 20px; text-align: center; direction: rtl; }
+        .container { max-width: 450px; margin: auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card { background: #0f172a; color: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-box { background: white; border: 1px solid #e2e8f0; border-radius: 15px; padding: 15px; }
+        .btn-withdraw { background: #1e40af; color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 10px; font-weight: bold; transition: 0.3s; }
+        .btn-withdraw:disabled { background: #94a3b8; cursor: not-allowed; }
+        .error-msg { color: #ef4444; font-size: 13px; margin-top: 10px; display: none; font-weight: bold; }
+        input, select { width: 95%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>لوحة المروج</h2>
+    
+    <div class="card">
+        <p>مرحباً بكِ، <strong>Zainab</strong></p>
+        <small>رابطك الخاص:</small><br>
+        <code id="userLink">https://pi.playhome.online/a/p3mgeelu?id=zainab</code>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <small>أرباح اليوم</small>
+            <h3 id="earningsDisplay">$0</h3>
+        </div>
+        <div class="stat-box">
+            <small>الإجمالي</small>
+            <h3 id="totalDisplay">$0</h3>
+        </div>
+    </div>
+
+    <div class="stat-box" style="margin-top:15px;">
+        <small>النقرات</small>
+        <h3 id="clicksDisplay">0</h3>
+    </div>
+
+    <div class="withdraw-section" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+        <h3>طلب سحب الأرباح</h3>
+        <select id="paymentMethod">
+            <option value="Zain Cash">Zain Cash - زين كاش</option>
+            <option value="Asia Cell">Asia Cell - آسيا حوالة</option>
+        </select>
+        <input type="text" id="walletNumber" placeholder="رقم المحفظة أو المعرف">
+        
+        <p id="minNotice" style="font-size: 13px; color: #64748b;">الحد الأدنى للسحب هو 20$</p>
+        <p id="lowBalanceMsg" class="error-msg">⚠️ رصيدك الحالي أقل من الحد الأدنى (20$)</p>
+        
+        <button id="withdrawBtn" class="btn-withdraw" onclick="processWithdrawal()">إرسال طلب السحب</button>
+    </div>
+</div>
+
+<script>
+    // --- إعدادات Firebase الخاصة بكِ ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyBf5F5vhbpu8fjp4rS9M-Uj-gUPR88qbds",
+        authDomain: "my-site-6f7ff.firebaseapp.com",
+        databaseURL: "https://my-site-6f7ff-default-rtdb.firebaseio.com",
+        projectId: "my-site-6f7ff",
+        storageBucket: "my-site-6f7ff.firebasestorage.app",
+        messagingSenderId: "171038692625",
+        appId: "1:171038692625:web:4f5d02855d65aef7a768b0"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const userId = "zainab"; 
+    const minWithdrawalAmount = 20;
+
+    // مراقبة البيانات من Firebase
+    database.ref('users/' + userId).on('value', (snapshot) => {
+        const data = snapshot.val();
+        if(data) {
+            // التعديل لاعتماد حقل earnings
+            const currentEarnings = data.earnings || 0;
+            document.getElementById('earningsDisplay').innerText = "$" + currentEarnings;
+            document.getElementById('totalDisplay').innerText = "$" + (data.total || currentEarnings);
+            document.getElementById('clicksDisplay').innerText = data.clicks || 0;
+            
+            const btn = document.getElementById('withdrawBtn');
+            const msg = document.getElementById('lowBalanceMsg');
+            
+            // تفعيل حد السحب
+            if(currentEarnings < minWithdrawalAmount) {
+                btn.disabled = true;
+                msg.style.display = 'block';
+            } else {
+                btn.disabled = false;
+                msg.style.display = 'none';
+            }
+        }
+    });
+
+    async function processWithdrawal() {
+        const wallet = document.getElementById('walletNumber').value;
+        const method = document.getElementById('paymentMethod').value;
+        const earningsText = document.getElementById('earningsDisplay').innerText.replace('$', '');
+        const currentEarnings = parseFloat(earningsText);
+
+        if (!wallet) {
+            alert("يرجى إدخال رقم المحفظة.");
+            return;
+        }
+
+        const requestData = {
+            userId: userId,
+            amount: currentEarnings,
+            method: method,
+            wallet: wallet,
+            status: "pending",
+            timestamp: Date.now()
+        };
+
+        // حفظ الطلب في المسار الجديد
+        database.ref('withdrawal_requests').push(requestData).then(() => {
+            alert("تم إرسال طلب السحب بنجاح!");
+            sendTelegramNotification(requestData);
+        }).catch((error) => {
+            alert("حدث خطأ في الاتصال بقاعدة البيانات.");
+        });
+    }
+
+    function sendTelegramNotification(data) {
+        const botToken = "7759868735:AAH6K8vT2j7y_L_0Y7qR6Z-3Xm9p4nL2w"; 
+        const chatId = "7449982310";     
+        
+        const message = `
+💰 **طلب سحب جديد!**
+━━━━━━━━━━━━━━
+👤 **المستخدم:** ${data.userId}
+💵 **المبلغ:** ${data.amount}$
+💳 **الوسيلة:** ${data.method}
+📱 **المحفظة:** ${data.wallet}
+━━━━━━━━━━━━━━
+        `;
+
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}&parse_mode=Markdown`);
+    }
+</script>
+
+</body>
+</html>
+id=zainab</code>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <small>أرباح اليوم</small>
+            <h3 id="earningsDisplay">$0</h3>
+        </div>
+        <div class="stat-box">
+            <small>الإجمالي</small>
+            <h3 id="totalDisplay">$0</h3>
+        </div>
+    </div>
+
+    <div class="stat-box" style="margin-top:15px;">
+        <small>النقرات</small>
+        <h3 id="clicksDisplay">0</h3>
+    </div>
+
+    <div class="withdraw-section" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+        <h3>طلب سحب الأرباح</h3>
+        <select id="paymentMethod">
+            <option value="Zain Cash">Zain Cash - زين كاش</option>
+            <option value="Asia Cell">Asia Cell - آسيا حوالة</option>
+        </select>
+        <input type="text" id="walletNumber" placeholder="رقم المحفظة أو المعرف">
+        
+        <p id="minNotice" style="font-size: 13px; color: #64748b;">الحد الأدنى للسحب هو 20$</p>
+        <p id="lowBalanceMsg" class="error-msg">⚠️ رصيدك الحالي أقل من الحد الأدنى (20$)</p>
+        
+        <button id="withdrawBtn" class="btn-withdraw" onclick="processWithdrawal()">إرسال طلب السحب</button>
+    </div>
+</div>
+
+<script>
+    // --- إعدادات Firebase الخاصة بكِ ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyBf5F5vhbpu8fjp4rS9M-Uj-gUPR88qbds",
+        authDomain: "my-site-6f7ff.firebaseapp.com",
+        databaseURL: "https://my-site-6f7ff-default-rtdb.firebaseio.com",
+        projectId: "my-site-6f7ff",
+        storageBucket: "my-site-6f7ff.firebasestorage.app",
+        messagingSenderId: "171038692625",
+        appId: "1:171038692625:web:4f5d02855d65aef7a768b0"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const userId = "zainab"; 
+    const minWithdrawalAmount = 20;
+
+    // مراقبة البيانات من Firebase
+    database.ref('users/' + userId).on('value', (snapshot) => {
+        const data = snapshot.val();
+        if(data) {
+            // التعديل لاعتماد حقل earnings
+            const currentEarnings = data.earnings || 0;
+            document.getElementById('earningsDisplay').innerText = "$" + currentEarnings;
+            document.getElementById('totalDisplay').innerText = "$" + (data.total || currentEarnings);
+            document.getElementById('clicksDisplay').innerText = data.clicks || 0;
+            
+            const btn = document.getElementById('withdrawBtn');
+            const msg = document.getElementById('lowBalanceMsg');
+            
+            // تفعيل حد السحب
+            if(currentEarnings < minWithdrawalAmount) {
+                btn.disabled = true;
+                msg.style.display = 'block';
+            } else {
+                btn.disabled = false;
+                msg.style.display = 'none';
+            }
+        }
+    });
+
+    async function processWithdrawal() {
+        const wallet = document.getElementById('walletNumber').value;
+        const method = document.getElementById('paymentMethod').value;
+        const earningsText = document.getElementById('earningsDisplay').innerText.replace('$', '');
+        const currentEarnings = parseFloat(earningsText);
+
+        if (!wallet) {
+            alert("يرجى إدخال رقم المحفظة.");
+            return;
+        }
+
+        const requestData = {
+            userId: userId,
+            amount: currentEarnings,
+            method: method,
+            wallet: wallet,
+            status: "pending",
+            timestamp: Date.now()
+        };
+
+        // حفظ الطلب في المسار الجديد
+        database.ref('withdrawal_requests').push(requestData).then(() => {
+            alert("تم إرسال طلب السحب بنجاح!");
+            sendTelegramNotification(requestData);
+        }).catch((error) => {
+            alert("حدث خطأ في الاتصال بقاعدة البيانات.");
+        });
+    }
+
+    function sendTelegramNotification(data) {
+        const botToken = "7759868735:AAH6K8vT2j7y_L_0Y7qR6Z-3Xm9p4nL2w"; 
+        const chatId = "7449982310";     
+        
+        const message = `
+💰 **طلب سحب جديد!**
+━━━━━━━━━━━━━━
+👤 **المستخدم:** ${data.userId}
+💵 **المبلغ:** ${data.amount}$
+💳 **الوسيلة:** ${data.method}
+📱 **المحفظة:** ${data.wallet}
+━━━━━━━━━━━━━━
+        `;
+
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}&parse_mode=Markdown`);
+    }
+</script>
+
+</body>
+</html>
